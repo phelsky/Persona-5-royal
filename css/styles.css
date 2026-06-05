@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Outfit:wght@300;400;600;700&family=Rubik+Mono+One&display=swap');
+
+:root {
+  /* Dark Mode (Default) - Inspirado nos menus clássicos de Persona 5 */
+  --bg-primary: #050505;
+  --bg-secondary: #111111;
+  --accent: #dc0000;       /* Vermelho Phantom */
+  --accent-rgb: 220, 0, 0;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --card-bg: #181818;
+  --card-bg-skewed: #0a0a0a;
+  --border-color: #dc0000;
+  --panel-bg: rgba(0, 0, 0, 0.9);
+  --header-bg: #ffffff;
+  --header-text: #000000;
+  
+  /* Fontes */
+  --font-title: 'Oswald', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-logo: 'Rubik Mono One', sans-serif;
+}
+
+[data-theme="light"] {
+  /* Light Mode - Inspirado no Calendário Escolar e Interface Diurna de Persona 5 */
+  --bg-primary: #e8e8e8;
+  --bg-secondary: #f4f4f4;
+  --accent: #dc0000;
+  --accent-rgb: 220, 0, 0;
+  --text-primary: #111111;
+  --text-secondary: #444444;
+  --card-bg: #ffffff;
+  --card-bg-skewed: #dddddd;
+  --border-color: #111111;
+  --panel-bg: rgba(255, 255, 255, 0.95);
+  --header-bg: #000000;
+  --header-text: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none; /* Oculta o cursor padrão para usarmos o customizado */
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border: 2px solid var(--bg-primary);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff2222;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--text-primary);
+  background-color: var(--accent);
+  position: fixed;
+  transform: translate(-50%, -50%) rotate(45deg);
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease, background-color 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.5);
+}
+
+.custom-cursor.hover {
+  transform: translate(-50%, -50%) rotate(135deg) scale(1.4);
+  background-color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.custom-cursor-trail {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.8;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s linear;
+}
+
+/* Background Canvas para Estrelas/Partículas */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Layout Principal */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Estilo Jagged / Skewed Geral (Estética de Persona 5) */
+.p5-skew-btn {
+  display: inline-block;
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  padding: 12px 24px;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: none;
+  transform: skewX(-10deg);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+.p5-skew-btn span {
+  display: block;
+  transform: skewX(10deg); /* Desfaz a inclinação no texto interno */
+}
+
+.p5-skew-btn:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: -4px -4px 0 var(--text-primary);
+  transform: skewX(-10deg) scale(1.05);
+}
+
+.p5-title-block {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  padding: 8px 20px;
+  display: inline-block;
+  transform: rotate(-3deg) skewX(-8deg);
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  box-shadow: 6px 6px 0 var(--accent);
+  letter-spacing: 2px;
+}
+
+.p5-title-block span {
+  display: inline-block;
+}
+
+/* Menu Lateral Inspirado em Persona 5 (Angular, Jagged) */
+.sidebar {
+  width: 280px;
+  background-color: #000000;
+  border-right: 4px solid var(--accent);
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  z-index: 100;
+  overflow-y: auto;
+  transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.logo-container {
+  margin-bottom: 40px;
+  text-align: center;
+  transform: rotate(-5deg);
+}
+
+.logo-text {
+  font-family: var(--font-logo);
+  color: #ffffff;
+  font-size: 1.5rem;
+  background-color: var(--accent);
+  padding: 10px;
+  display: inline-block;
+  box-shadow: 5px 5px 0 #ffffff;
+  letter-spacing: -1px;
+}
+
+.logo-sub {
+  font-family: var(--font-title);
+  color: #000000;
+  background-color: #ffffff;
+  padding: 3px 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.nav-item {
+  position: relative;
+  transform: skewX(-10deg);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 12px 15px;
+  background-color: #1a1a1a;
+  border-left: 5px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.nav-link span {
+  transform: skewX(10deg);
+}
+
+.nav-link .icon {
+  font-size: 1.2rem;
+  width: 24px;
+  text-align: center;
+}
+
+.nav-link:hover, .nav-item.active .nav-link {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-left-color: #ffffff;
+  padding-left: 25px;
+  transform: scale(1.05);
+  box-shadow: 4px 4px 0 #ffffff;
+}
+
+/* Área de Conteúdo Principal */
+.main-content {
+  flex: 1;
+  margin-left: 280px;
+  min-height: 100vh;
+  padding: 40px;
+  position: relative;
+  z-index: 10;
+  transition: margin-left 0.4s ease;
+}
+
+/* Botão Flutuante para Menu Mobile */
+.menu-toggle-btn {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  box-shadow: 3px 3px 0 #000000;
+  transform: rotate(-5deg);
+}
+
+/* Seletor de Tema e Mute Sound */
+.control-panel {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.control-btn {
+  flex: 1;
+  background-color: #222222;
+  color: #ffffff;
+  border: 2px solid #555555;
+  padding: 8px;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  transform: skewX(-5deg);
+  transition: all 0.2s ease;
+}
+
+.control-btn span {
+  display: block;
+  transform: skewX(5deg);
+}
+
+.control-btn:hover {
+  background-color: var(--accent);
+  border-color: #ffffff;
+}
+
+/* Responsividade Mobile para Estrutura Geral */
+@media (max-width: 992px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.active {
+    transform: translateX(0);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.8);
+  }
+  
+  .main-content {
+    margin-left: 0;
+    padding: 60px 20px 20px 20px;
+  }
+  
+  .menu-toggle-btn {
+    display: flex;
+  }
+  
+  /* Desativar cursor customizado em telas touch por usabilidade */
+  * {
+    cursor: auto !important;
+  }
+  .custom-cursor, .custom-cursor-trail {
+    display: none !important;
+  }
+}

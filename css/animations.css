@@ -1,0 +1,140 @@
+/* Animações Clássicas de Persona 5 */
+
+/* Efeito Glitch de Piscar (Flicker) */
+@keyframes p5-flicker {
+  0% { opacity: 0.95; transform: skewX(-10deg) scale(1); }
+  5% { opacity: 0.4; transform: skewX(-8deg) scale(0.98); }
+  10% { opacity: 1; transform: skewX(-10deg) scale(1.02); }
+  15% { opacity: 0.9; }
+  60% { opacity: 0.95; }
+  65% { opacity: 0.3; transform: skewX(-12deg); }
+  70% { opacity: 0.95; }
+  100% { opacity: 1; transform: skewX(-10deg); }
+}
+
+.p5-flicker-text {
+  animation: p5-flicker 5s infinite;
+}
+
+/* Transição de All-Out Attack Slash */
+@keyframes slash-animation {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+  }
+  40% {
+    clip-path: polygon(0 0, 70% 0, 30% 100%, 0 100%);
+  }
+  60% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Efeito de revelar com corte oblíquo */
+.slash-reveal {
+  animation: slash-animation 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Estrelas flutuantes no fundo */
+@keyframes star-float {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(360deg) scale(1);
+    opacity: 0.7;
+  }
+}
+
+/* Efeito pulso "Take Your Heart" */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1) rotate(-5deg);
+  }
+  14% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  28% {
+    transform: scale(1) rotate(-5deg);
+  }
+  42% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  70% {
+    transform: scale(1) rotate(-5deg);
+  }
+}
+
+.p5-heartbeat {
+  animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+/* Animação "Now Loading..." */
+@keyframes loading-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes loading-run {
+  0% { background-position: 0px 0px; }
+  100% { background-position: -400px 0px; } /* Simula sprite de corrida */
+}
+
+/* Animação de entrada dos Calling Cards */
+@keyframes card-fly-in {
+  0% {
+    transform: translateY(100px) rotate(15deg) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.card-reveal {
+  animation: card-fly-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Efeito de varredura diagonal vermelha (hover) */
+@keyframes diagonal-sweep {
+  0% {
+    transform: translate(-100%, -100%) rotate(45deg);
+  }
+  100% {
+    transform: translate(100%, 100%) rotate(45deg);
+  }
+}
+
+/* Animação de ondas de calor (metaverso) */
+@keyframes wave-effect {
+  0% {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  }
+  34% {
+    border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%;
+  }
+  67% {
+    border-radius: 50% 60% 30% 70% / 50% 30% 70% 40%;
+  }
+  100% {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  }
+}
+
+.metaverse-wave {
+  animation: wave-effect 8s linear infinite;
+}
+
+/* Efeito de Texto Digitado */
+@keyframes type-effect {
+  from { width: 0; }
+  to { width: 100%; }
+}

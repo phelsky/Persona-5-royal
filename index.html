@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persona 5 Royal - Phantom Thieves Database</title>
+  <meta name="description" content="Explore o universo de Persona 5 Royal. Informações sobre os Phantom Thieves, Personas, Goro Akechi, Quiz de personalidade e muito mais!">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  
+  <!-- FontAwesome para ícones (carregado via cdn para menus) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- 1. Custom Cursor Elements -->
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-trail"></div>
+
+  <!-- 2. Canvas Background de Estrelas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- 3. Tela de Apresentação (Intro Screen) -->
+  <div id="intro-screen">
+    <div class="logo-container" style="transform: rotate(-10deg) scale(1.3); margin-bottom: 50px;">
+      <div class="logo-text" style="font-size: 2.2rem; box-shadow: 8px 8px 0 #ffffff;">P5 ROYAL</div>
+      <br>
+      <div class="logo-sub" style="font-size: 1.1rem; padding: 5px 15px;">DATABASE</div>
+    </div>
+    
+    <div class="calling-card-badge p5-heartbeat" id="start-btn">
+      <span>ENTER THE METAVERSE</span>
+    </div>
+    
+    <p style="color: #888; font-family: var(--font-title); font-size: 1rem; letter-spacing: 2px;">CLIQUE PARA INICIAR A INVASÃO</p>
+  </div>
+
+  <!-- 4. Tela de Carregamento (Now Loading) -->
+  <div id="loading-screen">
+    <div class="loading-container">
+      <div class="loading-star"></div>
+      <div class="loading-text">NOW LOADING...</div>
+    </div>
+  </div>
+
+  <!-- 5. Efeito All-Out Attack no Quiz -->
+  <div id="aoa-screen" class="aoa-screen">
+    <div class="aoa-slash">
+      <div class="aoa-text" id="aoa-slash-text">ALL-OUT ATTACK!</div>
+    </div>
+  </div>
+
+  <!-- 6. Estrutura Principal do Aplicativo -->
+  <div class="app-container">
+    
+    <!-- Botão de abrir/fechar menu mobile -->
+    <button class="menu-toggle-btn" id="menu-toggle" aria-label="Abrir Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Menu Lateral -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-text">P5 ROYAL</div>
+        <br>
+        <div class="logo-sub">PHANTOM THIEVES</div>
+      </div>
+
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item active">
+            <a href="#" class="nav-link" data-section="home">
+              <span class="icon"><i class="fa-solid fa-house"></i></span>
+              <span>Início</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-section="characters">
+              <span class="icon"><i class="fa-solid fa-mask"></i></span>
+              <span>Phantom Thieves</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-section="akechi">
+              <span class="icon"><i class="fa-solid fa-scale-balanced"></i></span>
+              <span>Goro Akechi</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-section="personas">
+              <span class="icon"><i class="fa-solid fa-spaghetti-monster-flying"></i></span>
+              <span>Personas</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-section="timeline">
+              <span class="icon"><i class="fa-solid fa-calendar-days"></i></span>
+              <span>Linha do Tempo</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-section="extras">
+              <span class="icon"><i class="fa-solid fa-star"></i></span>
+              <span>Extras</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Painel de Controle (Tema & Som) -->
+      <div class="control-panel">
+        <button class="control-btn" id="theme-toggle-btn">
+          <span>CLAREAR</span>
+        </button>
+        <button class="control-btn" id="sfx-toggle-btn">
+          <span>SFX: LIGADO</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      
+      <!-- ================= SEÇÃO: INÍCIO ================= -->
+      <section id="home" class="content-section">
+        <div class="hero-banner">
+          <div class="hero-art-overlay" style="background-image: url('assets/images/hero_banner.png');"></div>
+          <div class="hero-content">
+            <span class="hero-tagline">PERSONA 5 ROYAL</span>
+            <h1 class="p5-title-block"><span>TAKE YOUR HEART</span></h1>
+            <p class="hero-desc">
+              Bem-vindo ao banco de dados definitivo sobre os Phantom Thieves of Hearts.
+              Explore a história, os perfis dos membros, suas Personas lendárias e descubra a verdade oculta por trás da névoa de Tóquio.
+            </p>
+            <button class="p5-skew-btn" onclick="document.querySelector('[data-section=\'characters\']').click()">
+              <span>VER LADRÕES DE CORAÇÃO</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="p5-title-block" style="font-size: 1.8rem; margin-top: 20px;">
+          <span>HISTÓRIA E MISSÃO</span>
+        </div>
+        
+        <div style="background-color: var(--card-bg); border-left: 5px solid var(--accent); padding: 25px; margin-bottom: 30px; box-shadow: 4px 4px 0 var(--border-color);">
+          <p style="font-size: 1.1rem; margin-bottom: 15px;">
+            Sob o disfarce de estudantes comuns do ensino médio durante o dia, os <strong>Phantom Thieves of Hearts</strong> são vigilantes noturnos que usam um misterioso aplicativo de celular para navegar pelo <strong>Metaverse</strong> — uma dimensão paralela criada pelos desejos inconscientes da humanidade.
+          </p>
+          <p style="font-size: 1.1rem;">
+            Seu objetivo é invadir os <strong>Palácios</strong> de adultos corruptos (manifestações físicas de seus corações distorcidos) para roubar seus Tesouros. Ao fazer isso, eles mudam o coração desses vilões no mundo real, forçando-os a confessar publicamente seus crimes e a buscar a redenção.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= SEÇÃO: PHANTOM THIEVES ================= -->
+      <section id="characters" class="content-section" style="display: none;">
+        <h1 class="p5-title-block"><span>PHANTOM THIEVES</span></h1>
+        
+        <div class="thieves-layout">
+          <!-- Lista Lateral de Membros -->
+          <div class="thieves-menu" id="thief-menu-list">
+            <!-- Botões inseridos dinamicamente pelo JS -->
+          </div>
+
+          <!-- Card de Detalhes do Personagem Selecionado -->
+          <div class="thief-details-card" id="thief-details-card">
+            <div class="thief-header">
+              <div class="thief-title">
+                <h2 id="thief-name-display">Ren Amamiya</h2>
+                <div class="sub" id="thief-codename-display">JOKER</div>
+              </div>
+              <div class="thief-meta" id="thief-role-display">
+                LÍDER DOS PHANTOM THIEVES
+              </div>
+            </div>
+
+            <div class="thief-body">
+              <div class="thief-info">
+                <div>
+                  <span class="info-block-title">Personalidade</span>
+                  <p id="thief-personality-display"></p>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                  <span class="info-block-title">História</span>
+                  <p id="thief-history-display"></p>
+                </div>
+
+                <div style="margin-top: 15px;">
+                  <span class="info-block-title">Curiosidades</span>
+                  <ul id="thief-trivia-list" style="padding-left: 20px;">
+                    <!-- Inserido dinamicamente -->
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Ilustração -->
+              <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div class="thief-art-container">
+                  <img src="assets/images/char_joker.png" alt="Joker" class="thief-art-img" id="thief-art-img">
+                </div>
+              </div>
+            </div>
+
+            <!-- Dashboard Especial Wild Card (Exclusivo do Joker) -->
+            <div id="joker-wildcard-container" class="wildcard-box" style="display: none;">
+              <h4 class="info-block-title">Habilidade: Wild Card</h4>
+              <p id="wildcard-desc"></p>
+              <div class="wildcard-gallery" id="wildcard-gallery-list">
+                <!-- Personas do Joker inseridas dinamicamente -->
+              </div>
+            </div>
+
+            <!-- Abas das Personas -->
+            <div class="persona-tabs">
+              <button class="tab-btn active" id="persona-base-btn"><span>Persona Inicial</span></button>
+              <button class="tab-btn" id="persona-evolved-btn"><span>Persona Evoluída</span></button>
+            </div>
+
+            <!-- Persona Inicial Panel -->
+            <div class="persona-panel active" id="persona-base-panel">
+              <div class="persona-grid">
+                <div>
+                  <h4 style="color: var(--accent); margin-bottom: 5px;" id="p-base-name">Arsène</h4>
+                  <p><strong>Origem Mitológica:</strong> <span id="p-base-origin"></span></p>
+                </div>
+                <div>
+                  <p><strong>Elementos:</strong> <span id="p-base-element"></span></p>
+                  <p style="margin-top: 5px;"><strong>Curiosidade:</strong> <span id="p-base-trivia"></span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Persona Evoluída Panel -->
+            <div class="persona-panel" id="persona-evolved-panel">
+              <div class="persona-grid">
+                <div>
+                  <h4 style="color: var(--accent); margin-bottom: 5px;" id="p-evolved-name">Satanael</h4>
+                  <p><strong>Origem Mitológica:</strong> <span id="p-evolved-origin"></span></p>
+                </div>
+                <div>
+                  <p><strong>Elementos:</strong> <span id="p-evolved-element"></span></p>
+                  <p style="margin-top: 5px;"><strong>Curiosidade:</strong> <span id="p-evolved-trivia"></span></p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEÇÃO: GORO AKECHI ================= -->
+      <section id="akechi" class="content-section" style="display: none;">
+        <h1 class="p5-title-block"><span>ESPECIAL: GORO AKECHI</span></h1>
+        
+        <p style="font-size: 1.1rem; margin-bottom: 25px; max-width: 800px; background-color: var(--card-bg); padding: 15px; border-left: 5px solid var(--accent);">
+          Goro Akechi é uma das figuras mais complexas e intrigantes de Persona 5 Royal. Um detetive prodígio que assume uma postura de herói na mídia, mas cujas verdadeiras intenções estão envoltas em segredos profundos.
+        </p>
+
+        <!-- Alternador de Personas do Akechi -->
+        <div class="akechi-persona-toggle">
+          <button class="akechi-toggle-btn robin active" id="akechi-robin-btn"><span>Robin Hood (Justiça)</span></button>
+          <button class="akechi-toggle-btn loki" id="akechi-loki-btn"><span>Loki (Caos)</span></button>
+        </div>
+
+        <div class="akechi-layout">
+          <!-- Detalhes do Akechi -->
+          <div class="akechi-details robin-active">
+            <h2 style="font-family: var(--font-title); font-size: 2rem; margin-bottom: 10px;">Goro Akechi <span style="font-size: 1.2rem; color: var(--accent); font-weight: bold;">(Crow)</span></h2>
+            <p style="font-size: 0.95rem; background-color: var(--bg-primary); display: inline-block; padding: 3px 10px; margin-bottom: 15px; font-weight: bold; text-transform: uppercase;">PRÍNCIPE DETETIVE</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+              <div>
+                <span class="info-block-title">Personalidade</span>
+                <p>Conhecido no mundo real como o "Príncipe Detetive", ele exibe uma persona pública impecável, educada, carismática e justa. No entanto, por trás dessa fachada, esconde-se um jovem calculista, solitário e amargurado com um profundo desejo de vingança.</p>
+              </div>
+              
+              <div>
+                <span class="info-block-title">Relação com Joker</span>
+                <p>Ele vê Joker como seu único rival de verdade e igual intelectual. A relação deles é uma dança complexa de amizade, rivalidade acirrada e uma profunda conexão psicológica mútua estabelecida através de seus encontros casuais no Leblanc e em Tóquio.</p>
+              </div>
+              
+              <div>
+                <span class="info-block-title">Função e Combate</span>
+                <p>Um combatente híbrido extremamente versátil que utiliza tanto ataques de Luz/Cura quanto de Trevas e dano físico bruto, adaptando-se a qualquer situação no Metaverse.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card da Persona do Akechi -->
+          <div class="akechi-persona-card">
+            <h3 style="font-family: var(--font-title); font-size: 1.6rem; color: var(--accent);" id="akechi-p-name">Robin Hood</h3>
+            <img src="assets/images/persona_robinhood.png" alt="Robin Hood" class="akechi-persona-img" id="akechi-p-img">
+            
+            <div style="font-size: 0.95rem;">
+              <p><strong>Origem:</strong> <span id="akechi-p-origin"></span></p>
+              <p style="margin-top: 5px;"><strong>Elementos:</strong> <span id="akechi-p-element"></span></p>
+              <p style="margin-top: 5px;"><strong>Curiosidade:</strong> <span id="akechi-p-trivia"></span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEÇÃO: PERSONAS ================= -->
+      <section id="personas" class="content-section" style="display: none;">
+        <h1 class="p5-title-block"><span>PERSONAS DOS PHANTOM THIEVES</span></h1>
+        
+        <p style="font-size: 1.1rem; margin-bottom: 25px; max-width: 800px; background-color: var(--card-bg); padding: 15px; border-left: 5px solid var(--accent);">
+          No universo de Persona 5, uma Persona é a manifestação física da psique de um indivíduo, uma máscara que eles usam para enfrentar as dificuldades do mundo. Aqui estão as Personas iniciais que representam a alma rebelde de cada Phantom Thief.
+        </p>
+
+        <div class="personas-grid" id="personas-grid-list">
+          <!-- Personas inseridas dinamicamente pelo JS -->
+        </div>
+      </section>
+
+      <!-- ================= SEÇÃO: LINHA DO TEMPO ================= -->
+      <section id="timeline" class="content-section" style="display: none;">
+        <h1 class="p5-title-block"><span>LINHA DO TEMPO DOS EVENTOS</span></h1>
+        
+        <p style="font-size: 1.1rem; margin-bottom: 25px; max-width: 800px; background-color: var(--card-bg); padding: 15px; border-left: 5px solid var(--accent);">
+          Acompanhe os principais marcos da jornada dos Phantom Thieves desde a chegada de Joker a Tóquio até o encerramento do semestre especial de Persona 5 Royal. Totalmente livre de spoilers reveladores da trama principal!
+        </p>
+
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          <div id="timeline-list">
+            <!-- Eventos inseridos dinamicamente -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEÇÃO: EXTRAS ================= -->
+      <section id="extras" class="content-section" style="display: none;">
+        
+        <!-- Subseção Quiz -->
+        <div class="quiz-section-wrapper" style="margin-bottom: 60px;">
+          <h1 class="p5-title-block"><span>QUIZ: QUAL PHANTOM THIEF VOCÊ É?</span></h1>
+          
+          <div class="quiz-container">
+            <div id="quiz-content">
+              <div class="question-counter" id="quiz-counter">PERGUNTA 1 DE 5</div>
+              <div class="question-text" id="quiz-question-text">Aguardando início...</div>
+              <div class="options-list" id="quiz-options">
+                <!-- Opções de resposta inseridas dinamicamente -->
+              </div>
+            </div>
+
+            <!-- Tela de Resultado do Quiz -->
+            <div id="quiz-result" class="quiz-result-card" style="display: none;">
+              <h2 style="font-family: var(--font-title); font-size: 2.2rem;">RESULTADO</h2>
+              
+              <div class="result-compatibility" id="result-compatibility">Compatibilidade: 95%</div>
+              
+              <h3 style="font-family: var(--font-title); font-size: 2.5rem; color: var(--accent); text-transform: uppercase;" id="result-character-name">JOKER</h3>
+              <div class="result-catchphrase" id="result-catchphrase">"Show me your true form!"</div>
+              
+              <p style="font-size: 1.1rem; font-weight: bold; color: var(--text-secondary);" id="result-persona">Persona: Arsène</p>
+              
+              <!-- Imagem do resultado -->
+              <div class="thief-art-container" style="max-width: 280px; width:100%; margin: 15px auto;">
+                <img src="" alt="" class="thief-art-img" id="result-art">
+              </div>
+
+              <p style="font-size: 1.05rem; line-height: 1.6; max-width: 600px; margin: 10px auto;" id="result-desc">
+                Descrição do personagem vencedor.
+              </p>
+              
+              <button class="p5-skew-btn" id="restart-quiz-btn" style="margin-top: 20px;">
+                <span>REFAZER QUIZ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subseção Confidantes -->
+        <div class="confidants-section-wrapper">
+          <h1 class="p5-title-block"><span>CONTADOR DE CONFIDANTS</span></h1>
+          <p style="font-size: 1.1rem; max-width: 800px; background-color: var(--card-bg); padding: 15px; border-left: 5px solid var(--accent); margin-bottom: 25px;">
+            Os laços sociais são a chave para libertar novas habilidades no Metaverse. Clique nos cards abaixo para subir o Rank dos seus principais companheiros e escutar o som de "Rank Up!".
+          </p>
+
+          <div class="confidants-grid" id="confidants-list">
+            <!-- Confidants inseridos dinamicamente pelo JS -->
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- JavaScript Scripts (Carregados sequencialmente para garantir ordem de execução) -->
+  <script src="js/data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
